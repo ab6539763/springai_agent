@@ -1,0 +1,17 @@
+{
+  "name": "agent-admin-ui",
+  "version": "1.0.0-SNAPSHOT",
+  "private": true,
+  "description": "企业级 AI Agent 平台 - 可视化管理后台（第七阶段实现）",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Frontend will be implemented in Phase 7' && exit 0",
+    "build": "echo 'Frontend will be implemented in Phase 7' && exit 0",
+    "preview": "echo 'Frontend will be implemented in Phase 7' && exit 0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
