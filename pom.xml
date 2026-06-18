@@ -51,8 +51,10 @@
         <hutool.version>5.8.34</hutool.version>
         <guava.version>33.3.1-jre</guava.version>
 
-        <!-- 测试 -->
         <testcontainers.version>1.20.4</testcontainers.version>
+
+        <!-- 日志 JSON -->
+        <logstash-logback-encoder.version>8.0</logstash-logback-encoder.version>
 
         <!-- 插件 -->
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
@@ -121,6 +123,11 @@
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
 
@@ -198,6 +205,12 @@
                 <version>${testcontainers.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>net.logstash.logback</groupId>
+                <artifactId>logstash-logback-encoder</artifactId>
+                <version>${logstash-logback-encoder.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

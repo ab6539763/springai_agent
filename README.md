@@ -57,20 +57,41 @@ mvn clean compile -DskipTests
 mvn clean package -DskipTests
 ```
 
-### 运行（骨架阶段，无外部依赖即可启动健康检查）
+### 运行（需 PostgreSQL + Redis）
 
 ```bash
-mvn -pl agent-bootstrap spring-boot:run
+# 启动依赖（或本地安装 PostgreSQL/pgvector + Redis）
+docker compose up -d
+
+# 启动应用
+mvn clean install -DskipTests
+mvn -pl agent-bootstrap spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-访问：`http://localhost:8080/actuator/health`
+默认管理员：`admin` / `Admin@123`
+
+### 关键接口
+
+| 接口 | 说明 |
+|------|------|
+| `GET /actuator/health` | 健康检查 |
+| `POST /api/v1/auth/login` | 登录获取 JWT |
+| `POST /api/v1/auth/refresh` | 刷新令牌 |
+| `GET /api/v1/auth/me` | 当前用户信息 |
+| `GET /swagger-ui.html` | API 文档 |
+
+### 测试
+
+```bash
+mvn clean package   # 单元测试（集成测试需 Docker 环境）
+```
 
 ## 分阶段交付计划
 
 | 阶段 | 内容 | 状态 |
 |------|------|------|
-| 1 | 项目骨架、POM、架构设计、ER 设计 | ✅ 当前 |
-| 2 | common、统一返回、异常、安全鉴权 | 待确认 |
+| 1 | 项目骨架、POM、架构设计、ER 设计 | ✅ |
+| 2 | common、统一返回、异常、安全鉴权 | ✅ 当前 |
 | 3 | LLM 适配层 + Agent 核心 + Tool Calling | 待确认 |
 | 4 | RAG 知识库 + 向量检索 | 待确认 |
 | 5 | Agent 编排引擎 | 待确认 |

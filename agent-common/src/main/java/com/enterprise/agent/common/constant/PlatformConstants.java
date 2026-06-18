@@ -20,6 +20,15 @@ public final class PlatformConstants {
     /** MDC 中 traceId 的键名 */
     public static final String MDC_TRACE_ID_KEY = "traceId";
 
+    /** Redis 刷新令牌前缀 */
+    public static final String REFRESH_TOKEN_PREFIX = "auth:refresh:";
+
+    /** 默认 Access Token 有效期（秒） */
+    public static final long DEFAULT_ACCESS_TOKEN_EXPIRE_SECONDS = 900L;
+
+    /** 默认 Refresh Token 有效期（秒） */
+    public static final long DEFAULT_REFRESH_TOKEN_EXPIRE_SECONDS = 604800L;
+
     private PlatformConstants() {
         throw new UnsupportedOperationException("Utility class");
     }
