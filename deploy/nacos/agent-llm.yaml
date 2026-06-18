@@ -1,0 +1,44 @@
+# ============================================================
+# Nacos 配置示例 - agent-llm.yaml
+# DataId: agent-llm.yaml  |  Group: AGENT_PLATFORM
+# 业务配置统一由 Nacos 管理，不使用 K8s ConfigMap
+# ============================================================
+
+agent:
+  llm:
+    default-model: mock-assistant
+    models:
+      mock-assistant:
+        display-name: Mock 助手
+        provider: MOCK
+        model-name: mock-v1
+        enabled: true
+      gpt-4o:
+        display-name: OpenAI GPT-4o
+        provider: OPENAI
+        base-url: https://api.openai.com
+        api-key: ${OPENAI_API_KEY:}
+        model-name: gpt-4o
+        temperature: 0.7
+        max-tokens: 4096
+        enabled: false
+      qwen-plus:
+        display-name: 通义千问 Plus
+        provider: QWEN
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        api-key: ${QWEN_API_KEY:}
+        model-name: qwen-plus
+        enabled: false
+      deepseek-chat:
+        display-name: DeepSeek Chat
+        provider: DEEPSEEK
+        base-url: https://api.deepseek.com
+        api-key: ${DEEPSEEK_API_KEY:}
+        model-name: deepseek-chat
+        enabled: false
+      ollama-llama3:
+        display-name: Ollama Llama3 本地
+        provider: OLLAMA
+        base-url: http://localhost:11434
+        model-name: llama3
+        enabled: false

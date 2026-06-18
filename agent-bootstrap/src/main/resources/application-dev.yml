@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agent_platform
+    username: agent
+    password: agent123
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+agent:
+  security:
+    jwt:
+      secret: dev-only-jwt-secret-key-at-least-256-bits-long-for-hs256!!
+
+logging:
+  level:
+    com.enterprise.agent: DEBUG
+    org.springframework.security: INFO
