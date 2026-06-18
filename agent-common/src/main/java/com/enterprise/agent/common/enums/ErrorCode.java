@@ -34,7 +34,16 @@ public enum ErrorCode {
     USER_DISABLED(10002, "用户已被禁用"),
     USERNAME_EXISTS(10003, "用户名已存在"),
     PASSWORD_INCORRECT(10004, "用户名或密码错误"),
-    REFRESH_TOKEN_INVALID(10005, "刷新令牌无效");
+    REFRESH_TOKEN_INVALID(10005, "刷新令牌无效"),
+
+    LLM_MODEL_NOT_FOUND(20001, "LLM 模型不存在或未启用"),
+    LLM_CALL_FAILED(20002, "LLM 调用失败"),
+
+    AGENT_NOT_FOUND(30001, "Agent 不存在或未启用"),
+    AGENT_EXECUTION_TIMEOUT(30002, "Agent 执行超时"),
+    AGENT_MAX_ROUNDS_EXCEEDED(30003, "Agent 推理超过最大轮次"),
+    TOOL_NOT_FOUND(30004, "工具不存在"),
+    TOOL_EXECUTION_ERROR(30005, "工具执行失败");
 
     private final int code;
     private final String message;

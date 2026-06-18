@@ -27,5 +27,22 @@ services:
       timeout: 3s
       retries: 10
 
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: agent-nacos
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/v1/console/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 volumes:
   agent-pg-data:

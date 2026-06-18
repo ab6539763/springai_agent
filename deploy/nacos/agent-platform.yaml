@@ -1,0 +1,13 @@
+# ============================================================
+# Nacos 配置示例 - agent-platform.yaml
+# DataId: agent-platform.yaml  |  Group: AGENT_PLATFORM
+# ============================================================
+
+agent:
+  platform:
+    phase: 3
+  gateway:
+    rate-limit:
+      enabled: true
+      max-requests: 200
+      window-seconds: 60

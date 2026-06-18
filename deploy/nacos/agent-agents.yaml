@@ -1,0 +1,39 @@
+# ============================================================
+# Nacos 配置示例 - agent-agents.yaml
+# DataId: agent-agents.yaml  |  Group: AGENT_PLATFORM
+# ============================================================
+
+agent:
+  agents:
+    definitions:
+      default-assistant:
+        name: 默认助手
+        description: 通用对话助手（Mock 模型，可离线运行）
+        system-prompt: |
+          你是一个企业级 AI 助手，请用简洁专业的中文回答用户问题。
+          当用户需要数学计算时，使用 calculator 工具。
+          当用户需要搜索信息时，使用 web_search 工具。
+        model-ref: mock-assistant
+        tools:
+          - calculator
+          - web_search
+        react:
+          max-rounds: 10
+          timeout-seconds: 120
+        enabled: true
+
+      tool-demo-agent:
+        name: 工具演示 Agent
+        description: 演示 HTTP / SQL / 计算器 / 搜索工具
+        system-prompt: |
+          你是工具调用演示助手，根据用户需求选择合适的工具完成任务。
+        model-ref: mock-assistant
+        tools:
+          - calculator
+          - http_request
+          - sql_query
+          - web_search
+        react:
+          max-rounds: 8
+          timeout-seconds: 90
+        enabled: true

@@ -4,6 +4,19 @@ spring:
   threads:
     virtual:
       enabled: true
+  config:
+    import:
+      - optional:nacos:agent-platform.yaml?group=AGENT_PLATFORM&refreshEnabled=true
+      - optional:nacos:agent-llm.yaml?group=AGENT_PLATFORM&refreshEnabled=true
+      - optional:nacos:agent-agents.yaml?group=AGENT_PLATFORM&refreshEnabled=true
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_SERVER:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: AGENT_PLATFORM
+        file-extension: yaml
+        refresh-enabled: true
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
@@ -61,10 +74,11 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+# 本地兜底配置（Nacos 不可用时生效；生产环境以 Nacos 为准）
 agent:
   platform:
     version: 1.0.0-SNAPSHOT
-    phase: 2
+    phase: 3
   security:
     jwt:
       secret: ${JWT_SECRET:change-me-in-production-use-at-least-256-bits-secret-key!!}
@@ -76,6 +90,29 @@ agent:
       enabled: true
       max-requests: 200
       window-seconds: 60
+  llm:
+    default-model: mock-assistant
+    models:
+      mock-assistant:
+        display-name: Mock 助手
+        provider: MOCK
+        model-name: mock-v1
+        enabled: true
+  agents:
+    definitions:
+      default-assistant:
+        name: 默认助手
+        system-prompt: |
+          你是一个企业级 AI 助手，请用简洁专业的中文回答用户问题。
+          当用户需要数学计算时，使用 calculator 工具。
+        model-ref: mock-assistant
+        tools:
+          - calculator
+          - web_search
+        react:
+          max-rounds: 10
+          timeout-seconds: 120
+        enabled: true
 
 logging:
   config: classpath:logback-spring.xml

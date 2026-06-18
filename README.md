@@ -57,6 +57,34 @@ mvn clean compile -DskipTests
 mvn clean package -DskipTests
 ```
 
+### 配置管理（Nacos）
+
+业务配置统一使用 **Nacos 配置中心**（非 K8s ConfigMap）：
+
+| Nacos DataId | 说明 |
+|--------------|------|
+| `agent-platform.yaml` | 平台通用配置 |
+| `agent-llm.yaml` | LLM 模型配置（支持热切换） |
+| `agent-agents.yaml` | Agent 声明式定义 |
+
+示例配置见 `deploy/nacos/`，导入后支持动态刷新。
+
+```bash
+# 启动依赖（含 Nacos）
+docker compose up -d
+# Nacos 控制台: http://localhost:8848/nacos  (nacos/nacos)
+```
+
+### Agent 对话接口
+
+```bash
+# 登录后调用（需 agent:debug 权限）
+curl -X POST http://localhost:8080/api/v1/agents/chat \
+  -H "Authorization: Bearer <token>" \
+  -H 'Content-Type: application/json' \
+  -d '{"agentCode":"default-assistant","message":"请计算 12+8"}'
+```
+
 ### 运行（需 PostgreSQL + Redis）
 
 ```bash
@@ -91,8 +119,8 @@ mvn clean package   # 单元测试（集成测试需 Docker 环境）
 | 阶段 | 内容 | 状态 |
 |------|------|------|
 | 1 | 项目骨架、POM、架构设计、ER 设计 | ✅ |
-| 2 | common、统一返回、异常、安全鉴权 | ✅ 当前 |
-| 3 | LLM 适配层 + Agent 核心 + Tool Calling | 待确认 |
+| 2 | common、统一返回、异常、安全鉴权 | ✅ |
+| 3 | LLM 适配层 + Agent 核心 + Tool Calling | ✅ 当前 |
 | 4 | RAG 知识库 + 向量检索 | 待确认 |
 | 5 | Agent 编排引擎 | 待确认 |
 | 6 | Admin 后端 REST 接口 | 待确认 |
