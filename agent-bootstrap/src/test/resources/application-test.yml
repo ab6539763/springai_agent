@@ -1,0 +1,13 @@
+spring:
+  flyway:
+    enabled: true
+
+agent:
+  gateway:
+    rate-limit:
+      enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.enterprise.agent: INFO
