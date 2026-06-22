@@ -65,6 +65,7 @@ mvn clean package -DskipTests
 |--------------|------|
 | `agent-platform.yaml` | 平台通用配置 |
 | `agent-llm.yaml` | LLM 模型配置（支持热切换） |
+| `agent-rag.yaml` | RAG 知识库配置 |
 | `agent-agents.yaml` | Agent 声明式定义 |
 
 示例配置见 `deploy/nacos/`，导入后支持动态刷新。
@@ -107,6 +108,9 @@ mvn -pl agent-bootstrap spring-boot:run -Dspring-boot.run.profiles=dev
 | `POST /api/v1/auth/refresh` | 刷新令牌 |
 | `GET /api/v1/auth/me` | 当前用户信息 |
 | `GET /swagger-ui.html` | API 文档 |
+| `POST /api/v1/knowledge-bases` | 创建知识库 |
+| `POST /api/v1/knowledge-bases/{id}/documents` | 上传文档并向量化 |
+| `POST /api/v1/knowledge-bases/{id}/retrieve` | 检索测试 |
 
 ### 测试
 
@@ -120,8 +124,8 @@ mvn clean package   # 单元测试（集成测试需 Docker 环境）
 |------|------|------|
 | 1 | 项目骨架、POM、架构设计、ER 设计 | ✅ |
 | 2 | common、统一返回、异常、安全鉴权 | ✅ |
-| 3 | LLM 适配层 + Agent 核心 + Tool Calling | ✅ 当前 |
-| 4 | RAG 知识库 + 向量检索 | 待确认 |
+| 3 | LLM 适配层 + Agent 核心 + Tool Calling | ✅ |
+| 4 | RAG 知识库 + 向量检索 | ✅ 当前 |
 | 5 | Agent 编排引擎 | 待确认 |
 | 6 | Admin 后端 REST 接口 | 待确认 |
 | 7 | 前端可视化管理后台 | 待确认 |

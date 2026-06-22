@@ -1,0 +1,13 @@
+# ============================================================
+# Nacos 配置示例 - agent-rag.yaml
+# DataId: agent-rag.yaml  |  Group: AGENT_PLATFORM
+# ============================================================
+
+agent:
+  rag:
+    storage-path: /data/knowledge
+    embedding-dimension: 1536
+    default-embedding-model: mock-embedding
+    default-vector-weight: 0.7
+    default-keyword-weight: 0.3
+    rrf-k: 60

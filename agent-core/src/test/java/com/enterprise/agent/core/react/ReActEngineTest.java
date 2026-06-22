@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.ai.chat.messages.Message;
 
 import java.util.List;
@@ -39,6 +40,9 @@ class ReActEngineTest {
 
     @Mock
     private ConversationMemory conversationMemory;
+
+    @Mock
+    private ObjectProvider<com.enterprise.agent.core.rag.RagContextProvider> ragContextProvider;
 
     private ReActEngine reActEngine;
 
@@ -60,7 +64,7 @@ class ReActEngineTest {
         registry.init();
         LlmService llmService = new LlmService(new LlmRouter(registry));
 
-        reActEngine = new ReActEngine(agentRegistry, toolRegistry, llmService, conversationMemory);
+        reActEngine = new ReActEngine(agentRegistry, toolRegistry, llmService, conversationMemory, ragContextProvider);
     }
 
     @Test

@@ -4,7 +4,9 @@ import com.enterprise.agent.common.enums.ErrorCode;
 import com.enterprise.agent.common.exception.BizException;
 import com.enterprise.agent.core.agent.AgentDefinition;
 import com.enterprise.agent.core.agent.AgentRegistry;
+import com.enterprise.agent.core.agent.RagBinding;
 import com.enterprise.agent.core.memory.ConversationMemory;
+import com.enterprise.agent.core.rag.RagContextProvider;
 import com.enterprise.agent.core.service.AgentExecutionRequest;
 import com.enterprise.agent.core.service.AgentExecutionResult;
 import com.enterprise.agent.core.stream.StreamEvent;
@@ -24,6 +26,7 @@ import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import reactor.core.publisher.Flux;
@@ -54,6 +57,7 @@ public class ReActEngine {
     private final ToolRegistry toolRegistry;
     private final LlmService llmService;
     private final ConversationMemory conversationMemory;
+    private final ObjectProvider<RagContextProvider> ragContextProvider;
 
     public AgentExecutionResult execute(AgentExecutionRequest request) {
         return executeInternal(request, null);
@@ -82,12 +86,14 @@ public class ReActEngine {
         if (messages.isEmpty()) {
             messages.add(new SystemMessage(agent.getSystemPrompt()));
         }
+        appendRagContext(messages, agent, request.getMessage());
         messages.add(new UserMessage(request.getMessage()));
 
         ToolExecutionContext toolContext = ToolExecutionContext.builder()
                 .sessionId(sessionId)
                 .agentCode(agent.getAgentCode())
                 .userId(request.getUserId())
+                .ragBinding(agent.getRag())
                 .build();
 
         List<ToolCallback> toolCallbacks = agent.getTools().isEmpty()
@@ -186,6 +192,21 @@ public class ReActEngine {
     private void emit(Consumer<StreamEvent> emitter, StreamEvent event) {
         if (emitter != null) {
             emitter.accept(event);
+        }
+    }
+
+    private void appendRagContext(List<Message> messages, AgentDefinition agent, String userMessage) {
+        RagBinding rag = agent.getRag();
+        if (rag == null || !rag.isEnabled() || !rag.isInjectContext() || !StringUtils.hasText(rag.getKbCode())) {
+            return;
+        }
+        RagContextProvider provider = ragContextProvider.getIfAvailable();
+        if (provider == null) {
+            return;
+        }
+        String ragContext = provider.buildContext(rag, userMessage);
+        if (StringUtils.hasText(ragContext)) {
+            messages.add(new SystemMessage(ragContext));
         }
     }
 }

@@ -35,6 +35,9 @@ public class AgentDefinition {
     /** ReAct 配置 */
     private ReActConfig react = new ReActConfig();
 
+    /** RAG 知识库绑定（可选） */
+    private RagBinding rag;
+
     /** 是否启用 */
     private boolean enabled = true;
 }

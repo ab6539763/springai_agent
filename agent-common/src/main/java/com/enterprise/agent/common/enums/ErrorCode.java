@@ -43,7 +43,14 @@ public enum ErrorCode {
     AGENT_EXECUTION_TIMEOUT(30002, "Agent 执行超时"),
     AGENT_MAX_ROUNDS_EXCEEDED(30003, "Agent 推理超过最大轮次"),
     TOOL_NOT_FOUND(30004, "工具不存在"),
-    TOOL_EXECUTION_ERROR(30005, "工具执行失败");
+    TOOL_EXECUTION_ERROR(30005, "工具执行失败"),
+
+    KB_NOT_FOUND(41001, "知识库不存在"),
+    KB_CODE_EXISTS(41002, "知识库编码已存在"),
+    DOCUMENT_NOT_FOUND(41003, "文档不存在"),
+    DOCUMENT_UPLOAD_FAILED(41004, "文档上传失败"),
+    INGESTION_FAILED(41005, "文档向量化失败"),
+    RETRIEVAL_FAILED(41006, "检索失败");
 
     private final int code;
     private final String message;

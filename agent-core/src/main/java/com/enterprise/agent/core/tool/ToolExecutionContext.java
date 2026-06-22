@@ -1,5 +1,6 @@
 package com.enterprise.agent.core.tool;
 
+import com.enterprise.agent.core.agent.RagBinding;
 import lombok.Builder;
 import lombok.Data;
 
@@ -16,4 +17,5 @@ public class ToolExecutionContext {
     private String sessionId;
     private String agentCode;
     private Long userId;
+    private RagBinding ragBinding;
 }
