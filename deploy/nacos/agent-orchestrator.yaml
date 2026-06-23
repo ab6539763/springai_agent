@@ -1,0 +1,23 @@
+# ============================================================
+# Nacos 配置示例 - agent-orchestrator.yaml
+# DataId: agent-orchestrator.yaml  |  Group: AGENT_PLATFORM
+# ============================================================
+
+agent:
+  orchestrator:
+    enabled: true
+    mq:
+      enabled: true
+      exchange: agent.workflow
+      execution-queue: agent.workflow.executions
+      execution-routing-key: workflow.execution
+
+spring:
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: agent
+    password: agent123
+    listener:
+      simple:
+        auto-startup: true

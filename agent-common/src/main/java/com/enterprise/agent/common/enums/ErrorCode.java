@@ -50,7 +50,13 @@ public enum ErrorCode {
     DOCUMENT_NOT_FOUND(41003, "文档不存在"),
     DOCUMENT_UPLOAD_FAILED(41004, "文档上传失败"),
     INGESTION_FAILED(41005, "文档向量化失败"),
-    RETRIEVAL_FAILED(41006, "检索失败");
+    RETRIEVAL_FAILED(41006, "检索失败"),
+
+    WORKFLOW_NOT_FOUND(42001, "工作流不存在"),
+    WORKFLOW_CODE_EXISTS(42002, "工作流编码已存在"),
+    WORKFLOW_EXECUTION_NOT_FOUND(42003, "工作流执行记录不存在"),
+    WORKFLOW_EXECUTION_FAILED(42004, "工作流执行失败"),
+    WORKFLOW_DAG_INVALID(42005, "工作流 DAG 定义无效");
 
     private final int code;
     private final String message;
